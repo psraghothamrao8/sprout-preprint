@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does adaptive growth improve a recurrent language model? — Raghotham Rao PS</title>
+<meta name="author" content="Raghotham Rao PS">
+<meta name="description" content="A study of adaptive growth and residual memory in Sprout. A preprint by Raghotham Rao PS, with measurements on 240 immediate continuations from ten novels.">
+<meta name="citation_title" content="Does adaptive growth improve a recurrent language model?">
+<meta name="citation_author" content="Raghotham Rao PS">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://psraghothamrao8.github.io/sprout-preprint/Sprout-v1.0.pdf">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="15">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="constructive learning; recurrent language models; adaptive growth; predictive memory">
+<link rel="canonical" href="https://psraghothamrao8.github.io/sprout-preprint/">
+<link rel="alternate" type="application/pdf" href="Sprout-v1.0.pdf">
+<meta name="theme-color" content="#f9f8f2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does adaptive growth improve a recurrent language model?">
+<meta property="og:description" content="Paired readout expansion and error memory in Sprout. A research preprint by Raghotham Rao PS.">
+<meta property="og:url" content="https://psraghothamrao8.github.io/sprout-preprint/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Does adaptive growth improve a recurrent language model?",
+ "alternativeHeadline":"Paired readout expansion and error memory in Sprout",
+ "author":{"@type":"Person","name":"Raghotham Rao PS"},
+ "datePublished":"2026-12-29","version":"1.0","inLanguage":"en",
+ "url":"https://psraghothamrao8.github.io/sprout-preprint/",
+ "creativeWorkStatus":"Preprint","isAccessibleForFree":true,
+ "encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://psraghothamrao8.github.io/sprout-preprint/Sprout-v1.0.pdf"}}
+</script>
+<style>
+:root{--paper:#f9f8f2;--ink:#142f30;--fern:#006257;--line:#b8c9be;--quiet:#52665e;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 Arial,sans-serif}
+main,header,footer{width:min(1120px,89vw);margin:auto}
+header,nav,.mark,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+.mark{gap:9px;font:bold 26px var(--serif);letter-spacing:-1px}
+a{color:var(--fern);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#973f20}
+nav a{font-size:14px;text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid #a14a25;outline-offset:5px}
+.hero{padding:70px 0 66px;display:grid;grid-template-columns:1.6fr 1fr;gap:6%;align-items:center}
+.kicker{font:600 12px/1.4 Arial,sans-serif;letter-spacing:1.65px;color:var(--fern);text-transform:uppercase}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(44px,5.15vw,70px)/1.04 var(--serif);letter-spacing:-.046em;margin:20px 0 22px;text-wrap:balance}
+.subtitle{font:italic 22px/1.4 var(--serif);color:var(--quiet)}
+.byline{margin:26px 0 32px;font-size:15px}
+.byline time{color:var(--quiet);margin-left:17px}
+.actions{justify-content:flex-start;flex-wrap:wrap;gap:20px;font-size:14px}
+.read{background:var(--fern);color:white;text-decoration:none;padding:14px 21px;border-radius:5px;display:inline-flex;gap:26px;align-items:center;font-weight:600}
+.read:hover{background:var(--ink);color:white}
+.read span{font-weight:400;font-size:12px;color:#dbf4e6}
+figure{padding:24px 0 17px;border-top:2px solid var(--fern);border-bottom:1px solid var(--line)}
+figure svg{margin:18px 0 15px;display:block;width:100%;height:auto}
+figcaption{font:16px/1.5 var(--serif);color:var(--quiet)}
+section.band{border-top:1px solid var(--line);padding:44px 0;display:grid;grid-template-columns:1fr 3fr;gap:6%}
+h2{font:normal 31px/1.2 var(--serif);letter-spacing:-.7px}
+.prose{font:20px/1.62 var(--serif);max-width:740px}
+.prose p+p{margin-top:16px}
+.prose p.small{font:15px/1.55 Arial,sans-serif;color:var(--quiet)}
+table{border-collapse:collapse;width:100%;max-width:740px;font-variant-numeric:tabular-nums}
+td,th{font-size:16px;padding:12px 13px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--quiet)}
+td+td,th+th{text-align:right}
+tr.emph{background:#dceee4;color:#07564a;font-weight:600}
+.table-note{font-size:14px;color:var(--quiet);margin:14px 0 0;max-width:720px}
+footer{align-items:baseline;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding:25px 0 40px;color:var(--quiet)}
+@media(max-width:830px){
+.hero,section.band{grid-template-columns:1fr;gap:28px;padding:35px 0}
+.hero{gap:48px}
+figure{max-width:500px;margin:auto}
+h1{font-size:clamp(41px,8.4vw,62px)}
+.prose{font-size:19px}
+}
+@media(max-width:510px){
+header{padding:17px 0}
+nav{gap:15px}nav a{font-size:13px}
+.mark{font-size:23px}
+.byline time{display:block;margin:4px 0 0}
+.subtitle{font-size:20px}
+td,th{font-size:14px;padding:11px 8px}th{font-size:11px}
+footer{gap:8px}
+}
+@media print{.actions,nav,footer{display:none}.hero{padding:20px 0}section.band{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="mark">
+<svg aria-hidden="true" width="31" height="33" viewBox="0 0 32 34" fill="none" stroke="#006257" stroke-width="2.1"><path d="M16 31V19Q16 10 27 6M16 23Q16 15 5 12M16 20V4"/><g fill="#006257"><circle cx="16" cy="31" r="2"/><circle cx="16" cy="4" r="2.5"/><circle cx="27" cy="6" r="2.5"/><circle cx="5" cy="12" r="2.5"/></g></svg>
+Sprout</div>
+<nav aria-label="Paper"><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
+</header>
+<main>
+<article>
+<div class="hero">
+<div>
+<div class="kicker">Research preprint &nbsp; / &nbsp; Version 1.0</div>
+<h1>Does adaptive growth improve a recurrent language model?</h1>
+<p class="subtitle">Paired readout expansion and error memory in Sprout</p>
+<p class="byline"><strong>Raghotham Rao PS</strong><time datetime="2026-12-29">29 December 2026</time></p>
+<div class="actions"><a class="read" href="Sprout-v1.0.pdf">Read the paper <span>PDF &nbsp;·&nbsp; 15 pages &nbsp;↗</span></a><a href="#cite">Cite this work</a></div>
+</div>
+<figure>
+<div class="kicker">A recorded growth sequence</div>
+<svg viewBox="0 0 390 213" role="img" aria-label="In round four a second block is added above the first. In round five it is removed. A different block takes its place in round six." font-family="Arial,sans-serif">
+<g fill="#53695f" font-size="12" text-anchor="middle"><text x="65" y="17">ROUND 4</text><text x="195" y="17">ROUND 5</text><text x="325" y="17">ROUND 6</text></g>
+<g stroke="#b8c9be" stroke-dasharray="2 4"><path d="M129 27V178M260 27V178"/></g>
+<g fill="none" stroke="#245650" stroke-width="1.6"><path d="M65 163V37m-5 6 5-6 5 6M195 163V37m-5 6 5-6 5 6M325 163V37m-5 6 5-6 5 6"/></g>
+<g fill="#142f30"><circle cx="65" cy="162" r="5"/><circle cx="195" cy="162" r="5"/><circle cx="325" cy="162" r="5"/></g>
+<g fill="#d5ede1" stroke="#7ca89a"><rect x="22" y="106" width="86" height="30" rx="4"/><rect x="152" y="106" width="86" height="30" rx="4"/><rect x="282" y="106" width="86" height="30" rx="4"/></g>
+<g fill="#006257"><rect x="22" y="57" width="86" height="30" rx="4"/><rect x="282" y="57" width="86" height="30" rx="4"/></g>
+<g fill="#164d43" font-size="13" text-anchor="middle"><text x="65" y="126">Block 1</text><text x="195" y="126">Block 1</text><text x="325" y="126">Block 1</text><text x="65" y="77" fill="white">Block 4</text><text x="325" y="77" fill="white">Block 6</text></g>
+<g fill="#006257" font-size="14" text-anchor="middle" font-weight="bold"><text x="65" y="199">Add</text><text x="195" y="199" fill="#99431e">Remove</text><text x="325" y="199">Add</text></g>
+</svg>
+<figcaption>On <em>Stella of the North</em>, Sprout added a layer, removed it and grew a new one. Each block contains eight pairs of units and is numbered by its round of birth.</figcaption>
+</figure>
+</div>
+<section id="abstract" class="band">
+<h2>Abstract</h2>
+<div class="prose">
+<p>A predictor that can change its architecture may learn a useful computation or avoid adding a harmful one. We distinguish these explanations using a recurrent language model whose readout grows through pairs of opposing nonlinear units. Each pair leaves the initial prediction unchanged and can learn immediately.</p>
+<p>Across three starts and ten novels, Sprout added 91 branches and removed 28. Growth beat a fixed six-block extension on all ten books. The unchanged adapted parent performed slightly better overall. We derive why rewiring can first affect the output at second order, while a nonlinear branch and its tangent agree through second order.</p>
+<p>In a separate experiment on 40,960 next-piece predictions, a uniform sum of past prediction errors saved 97.69 bits over the frozen core. Adding learned timing saved another 0.17 bits. A shuffled timing profile performed slightly better.</p>
+</div>
+</section>
+<section id="results" class="band"><h2>Results</h2>
+<div>
+<table aria-label="Immediate continuation results. Lower is better.">
+<thead><tr><th scope="col">Model</th><th scope="col">Bits per byte</th></tr></thead>
+<tbody>
+<tr><td>Fixed six-block extension</td><td>1.309597</td></tr>
+<tr class="emph"><td>Sprout with learned growth</td><td>1.306927</td></tr>
+<tr><td>Adapted parent</td><td>1.306751</td></tr>
+<tr><td>Fine-tuned SmolLM2-360M</td><td>1.051333</td></tr>
+</tbody></table>
+<p class="table-note">Lower is better. The models scored 240 immediate continuations totaling 29,946 bytes. Pretraining, adaptation budgets and scoring procedures differed across model families. See Sections 4–8 for the controls and uncertainty intervals.</p>
+</div>
+</section>
+<section class="band" id="cite"><h2>How to cite</h2>
+<div class="prose">
+<p>Raghotham Rao PS (2026). <em>Does adaptive growth improve a recurrent language model?</em> Research preprint, version 1.0. <a href="https://github.com/psraghothamrao8/sprout-preprint/releases/tag/v1.0.0">Publication record</a>.</p>
+<p class="small"><a href="Sprout.bib" download>Download BibTeX</a> &nbsp; · &nbsp; <a href="SHA256SUMS">PDF checksum</a></p>
+<p class="small">This preprint has not undergone peer review. Raghotham Rao PS proposed the research question and directed the study. Codex generated code, ran experiments, produced figures and drafted the paper. Claude and Gemini provided methodological suggestions. The code and training materials remain private.</p>
+</div>
+</section>
+</article>
+</main>
+<footer><span>Raghotham Rao PS &nbsp; · &nbsp; 2026</span><a href="Sprout-v1.0.pdf">Read the full paper ↗</a></footer>
+</body>
+</html>
