@@ -1,28 +1,21 @@
-# Does adaptive growth improve a recurrent language model?
+# Standalone Sprout under a fixed training budget
 
-**Raghotham Rao PS**  
-Research preprint · Version 1.0 · 29 December 2026
+**Raghotham Rao PS** · Research preprint 2.0 · 1 January 2027
 
-[DOI 10.5281/zenodo.25744639](https://doi.org/10.5281/zenodo.25744639) · [Code and measurements](https://github.com/psraghothamrao8/sprout-replication) · [Paper website](https://psraghothamrao8.github.io/sprout-preprint/) · [Full paper, 15 pages](Sprout-v1.0.pdf) · [Version record](https://github.com/psraghothamrao8/sprout-preprint/releases/tag/v1.0.0) · [BibTeX](Sprout.bib)
+[Read the paper](Sprout-v2.0.pdf) · [Website](https://psraghothamrao8.github.io/sprout-preprint/) · [Replication package](https://github.com/psraghothamrao8/sprout-replication/tree/v2.0.0/solo_prose) · [Source](https://github.com/psraghothamrao8/sprout-replication/tree/v2.0.0/solo_prose/manuscript) · [BibTeX](Sprout.bib) · [Checksums](SHA256SUMS) · [Release](https://github.com/psraghothamrao8/sprout-preprint/releases/tag/v2.0.0)
 
-## Abstract
+Standalone Sprout is a 132M-parameter Transformer trained from random weights with its own vocabulary. In a short pretraining comparison it used **9.05% and 9.38% fewer bits per byte** than the SmolLM2-360M architecture freshly trained at the same dense matrix budget. It won on all 24 author groups after averaging the two training seeds within each book.
 
-A recurrent predictor can change its readout while learning from text. Does this help it acquire new computations or avoid the cost of unnecessary ones? Sprout tests pairs of opposing nonlinear units that preserve predictions at birth and can immediately learn from errors. It selects among growth, refitting, removal and retention using subsequent text.
+**The released pretrained SmolLM2-360M won every external comparison.** Its historical training cost was outside the matched experiment. Sprout saw roughly 2.72 times as many target tokens as the fresh control. The comparison measures two complete systems, with different data exposure, on English prose. It does not demonstrate general model superiority or AGI.
 
-Across 240 immediate continuations from ten novels, growth used 0.204% fewer bits than an always-present six-block extension. The unchanged adapted parent scored slightly better overall. A separate experiment found a small gain from accumulating earlier prediction errors, with little further benefit from learning their timing. The paper derives why wiring and nonlinearity can affect the output at different orders near initialization.
+Adaptive memory helped relative to unaided Sprout, but continuous allocation saved another 51 and 59 bits per passage on average. The paper separates learned state from the immediate effect of exposing branches, and derives a bound on what an opening can change.
 
 ## Citation
 
-Raghotham Rao PS (2026). *Does adaptive growth improve a recurrent language model?* Research preprint, version 1.0. Zenodo. [https://doi.org/10.5281/zenodo.25744639](https://doi.org/10.5281/zenodo.25744639)
+Raghotham Rao PS (2027). *Standalone Sprout under a fixed training budget*. Research preprint, version 2.0. [Permanent version record](https://github.com/psraghothamrao8/sprout-preprint/releases/tag/v2.0.0). [CC BY 4.0](LICENSE.md). This author-directed, AI-assisted study has not undergone peer review.
 
-The [checksum](SHA256SUMS) identifies the exact PDF. To verify a downloaded copy against GitHub’s signed release record, use the GitHub CLI in the directory containing the PDF.
+## Earlier study
 
-~~~sh
-gh release verify-asset v1.0.0 Sprout-v1.0.pdf --repo psraghothamrao8/sprout-preprint
-~~~
+The 2026 recurrent model is a distinct experiment. Its original paper, citation and DOI remain available.
 
-## Scope
-
-This is an independent preprint. It has not undergone peer review. Raghotham Rao PS proposed the problem and directed the investigation. Codex generated code, ran experiments, produced figures and drafted the paper. Claude and Gemini contributed methodological suggestions. The paper describes the comparisons and limitations. The [replication package](https://github.com/psraghothamrao8/sprout-replication/releases/tag/v1.0.0) was published after the PDF. It contains software, measurements, a synthetic example and verification scripts. Original training texts and full checkpoints remain private.
-
-The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [the license notice](LICENSE.md) for credit and reuse.
+[Original paper](Sprout-v1.0.pdf) · [Study page](v1.html) · [Original release](https://github.com/psraghothamrao8/sprout-preprint/releases/tag/v1.0.0) · [Version 1 DOI](https://doi.org/10.5281/zenodo.25744639) · [Version 1 BibTeX](Sprout-v1.bib)

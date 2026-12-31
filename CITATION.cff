@@ -1,22 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the version of the Sprout paper you consulted."
-title: "Does adaptive growth improve a recurrent language model?"
+message: "Please cite the specific paper you used. The earlier recurrent model is cited in CITATION-v1.cff."
+title: "Standalone Sprout under a fixed training budget"
 authors:
   - given-names: "Raghotham Rao"
     family-names: "PS"
-version: "1.0"
-date-released: 2026-12-29
+version: "2.0"
+date-released: 2027-01-01
 license: CC-BY-4.0
-doi: "10.5281/zenodo.25744639"
 url: "https://psraghothamrao8.github.io/sprout-preprint/"
 preferred-citation:
   type: report
-  title: "Does adaptive growth improve a recurrent language model?"
+  title: "Standalone Sprout under a fixed training budget"
   authors:
     - given-names: "Raghotham Rao"
       family-names: "PS"
-  year: 2026
-  month: 12
-  version: "1.0"
-  doi: "10.5281/zenodo.25744639"
-  url: "https://doi.org/10.5281/zenodo.25744639"
+  year: 2027
+  month: 1
+  version: "2.0"
+  url: "https://psraghothamrao8.github.io/sprout-preprint/Sprout-v2.0.pdf"
